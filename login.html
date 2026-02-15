@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - AI Interview Prep</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="auth-wrapper">
+        <div class="auth-container">
+            <!-- Left Side: Conceptual Art/Info -->
+            <div class="auth-info">
+                <div class="logo-container large">
+                    <i class="fa-solid fa-brain logo-icon"></i>
+                    <span class="logo-text">PrepAI</span>
+                </div>
+                <h2>Master Your Technical Interview</h2>
+                <p>Join thousands of developers acing their DSA & System Design rounds.</p>
+                <div class="auth-decoration">
+                    <div class="circle c1"></div>
+                    <div class="circle c2"></div>
+                </div>
+            </div>
+
+            <!-- Right Side: Forms -->
+            <div class="auth-form-container">
+                <!-- Login Form -->
+                <form id="login-form" class="auth-form active">
+                    <div class="form-header">
+                        <h2>Welcome Back</h2>
+                        <p>Please enter your details to sign in.</p>
+                    </div>
+
+                    <div class="social-login">
+                        <button type="button" id="google-login-btn" class="social-btn"><i
+                                class="fa-brands fa-google"></i> Google</button>
+                        <button type="button" class="social-btn"><i class="fa-brands fa-github"></i> GitHub</button>
+                    </div>
+
+                    <div class="divider"><span>OR</span></div>
+
+                    <div class="input-group">
+                        <label for="login-email">Email Address</label>
+                        <div class="input-field">
+                            <i class="fa-regular fa-envelope"></i>
+                            <input type="email" id="login-email" placeholder="Enter your email" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="login-password">Password</label>
+                        <div class="input-field">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="login-password" placeholder="••••••••" required>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <label class="checkbox-container">
+                            <input type="checkbox"> Remember me
+                        </label>
+                        <a href="#" class="forgot-pass">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="cta-btn primary full-width">Sign In</button>
+
+                    <p class="switch-auth">Don't have an account? <span id="show-signup">Sign up</span></p>
+                </form>
+
+                <!-- Signup Form -->
+                <form id="signup-form" class="auth-form">
+                    <div class="form-header">
+                        <h2>Create Account</h2>
+                        <p>Start your journey with PrepAI today.</p>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="signup-name">Full Name</label>
+                        <div class="input-field">
+                            <i class="fa-regular fa-user"></i>
+                            <input type="text" id="signup-name" placeholder="John Doe" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="signup-email">Email Address</label>
+                        <div class="input-field">
+                            <i class="fa-regular fa-envelope"></i>
+                            <input type="email" id="signup-email" placeholder="john@example.com" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="signup-password">Password</label>
+                        <div class="input-field">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="signup-password" placeholder="Create a password" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="cta-btn primary full-width">Sign Up</button>
+
+                    <p class="switch-auth">Already have an account? <span id="show-login">Sign in</span></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+
+</html>

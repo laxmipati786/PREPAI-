@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interview Prep | Master Your Tests</title>
+
+    <!-- Google Fonts: Poppins & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <i class="fa-solid fa-brain logo-icon"></i>
+                <span class="logo-text">PrepAI</span>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-item active" data-target="dashboard">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" data-target="practice">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Practice</span>
+                </button>
+                <button class="nav-item" data-target="mock-test">
+                    <i class="fa-solid fa-stopwatch"></i>
+                    <span>Mock Test</span>
+                </button>
+                <button class="nav-item" data-target="progress">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Progress</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="logout-btn" class="theme-btn"
+                    style="margin-bottom: 0.5rem; justify-content: flex-start; color: var(--danger-color); border-color: var(--danger-color);">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Log Out</span>
+                </button>
+                <button id="theme-toggle" class="theme-btn">
+                    <i class="fa-solid fa-moon"></i>
+                    <span>Dark Mode</span>
+                </button>
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=User&background=6366f1&color=fff" alt="User"
+                        class="avatar">
+                    <div class="user-info">
+                        <span class="user-name">Candidate</span>
+                        <span class="user-role">Premium</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header (Mobile Toggle & Title) -->
+            <header class="top-bar">
+                <h1 id="page-title">Dashboard</h1>
+                <div class="header-actions">
+                    <span class="date-display" id="current-date"></span>
+                    <button class="icon-btn"><i class="fa-regular fa-bell"></i></button>
+                </div>
+            </header>
+
+            <!-- Sections Container -->
+            <div id="content-area">
+
+                <!-- Dashboard Section -->
+                <section id="dashboard" class="view-section active">
+                    <div class="welcome-banner">
+                        <div class="banner-text">
+                            <h2>Welcome back, Candidate!</h2>
+                            <p>Ready to crack your next interview? You have completed <strong>12</strong> questions
+                                today.</p>
+                            <button class="cta-btn primary" onclick="navigateTo('mock-test')">Start Mock Test</button>
+                        </div>
+                        <div class="banner-decoration"></div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon purple"><i class="fa-solid fa-code"></i></div>
+                            <div class="stat-info">
+                                <h3>DSA</h3>
+                                <p>Questions Solved</p>
+                                <span class="stat-value" id="stats-dsa">0</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon blue"><i class="fa-solid fa-database"></i></div>
+                            <div class="stat-info">
+                                <h3>DBMS</h3>
+                                <p>Questions Solved</p>
+                                <span class="stat-value" id="stats-dbms">0</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon green"><i class="fa-brands fa-js"></i></div>
+                            <div class="stat-info">
+                                <h3>Web Dev</h3>
+                                <p>Questions Solved</p>
+                                <span class="stat-value" id="stats-web">0</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon orange"><i class="fa-solid fa-cubes"></i></div>
+                            <div class="stat-info">
+                                <h3>OOPS</h3>
+                                <p>Questions Solved</p>
+                                <span class="stat-value" id="stats-oops">0</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon purple"><i class="fa-solid fa-sitemap"></i></div>
+                            <div class="stat-info">
+                                <h3>System Design</h3>
+                                <p>Questions Solved</p>
+                                <span class="stat-value" id="stats-sys">0</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon blue"><i class="fa-solid fa-microchip"></i></div>
+                            <div class="stat-info">
+                                <h3>OS</h3>
+                                <p>Questions Solved</p>
+                                <span class="stat-value" id="stats-os">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recent-activity">
+                        <h3>Recent Activity</h3>
+                        <div class="activity-list" id="activity-list">
+                            <!-- JS will populate this -->
+                            <div class="empty-state">No recent activity. Start practicing!</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Practice Section -->
+                <section id="practice" class="view-section">
+                    <div class="section-header">
+                        <h2>Practice Questions</h2>
+                        <p>Choose a category to start practicing.</p>
+                    </div>
+                    <div class="categories-grid">
+                        <!-- Categories will be injected here -->
+                    </div>
+                </section>
+
+                <!-- Mock Test Section -->
+                <section id="mock-test" class="view-section">
+                    <div id="test-intro" class="test-container">
+                        <h2>Timed Mock Test</h2>
+                        <p>Simulate a real interview environment. You will have <strong>15 minutes</strong> to solve
+                            <strong>10 questions</strong>.
+                        </p>
+                        <div class="test-rules">
+                            <ul>
+                                <li><i class="fa-solid fa-check"></i> Mixed categories (DSA, DBMS, OOPS, Web)</li>
+                                <li><i class="fa-solid fa-check"></i> 1 Minute per question approx.</li>
+                                <li><i class="fa-solid fa-check"></i> Instant results</li>
+                            </ul>
+                        </div>
+                        <button class="cta-btn primary large" id="start-test-btn">Start Test</button>
+                    </div>
+
+                    <div id="test-active" class="test-container hidden">
+                        <div class="test-header">
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" id="test-progress" style="width: 0%"></div>
+                            </div>
+                            <div class="timer-badge">
+                                <i class="fa-regular fa-clock"></i>
+                                <span id="timer-display">15:00</span>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <span class="question-category" id="q-category">DSA</span>
+                            <h3 class="question-text" id="q-text">Loading...</h3>
+                            <div class="options-list" id="q-options">
+                                <!-- Options injected here -->
+                            </div>
+                        </div>
+
+                        <div class="test-footer">
+                            <span id="question-counter">Question 1 of 10</span>
+                            <button class="cta-btn secondary" id="next-question-btn">Next</button>
+                        </div>
+                    </div>
+
+                    <div id="test-result" class="test-container hidden">
+                        <div class="result-card">
+                            <div class="score-circle">
+                                <svg>
+                                    <circle cx="70" cy="70" r="70"></circle>
+                                    <circle cx="70" cy="70" r="70" id="score-circle-path"></circle>
+                                </svg>
+                                <div class="score-text">
+                                    <span id="final-score">0</span>
+                                    <small>/ <span id="total-count"></span>10</span></small>
+                                </div>
+                            </div>
+                            <h3>Test Completed!</h3>
+                            <p id="feedback-text">Good effort!</p>
+                            <div class="result-actions">
+                                <button class="cta-btn secondary" onclick="navigateTo('dashboard')">Back to
+                                    Dashboard</button>
+                                <button class="cta-btn primary" id="retry-test-btn">Try Again</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Progress Section -->
+                <section id="progress" class="view-section">
+                    <div class="section-header">
+                        <h2>Your Progress</h2>
+                    </div>
+                    <div class="chart-container">
+                        <!-- Placeholder for a chart or detailed stats -->
+                        <div class="coming-soon">
+                            <i class="fa-solid fa-chart-pie"></i>
+                            <p>Detailed analytics coming soon.</p>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
